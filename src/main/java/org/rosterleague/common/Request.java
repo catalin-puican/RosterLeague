@@ -64,4 +64,14 @@ public interface Request {
     void removeTeam(String teamId);
 
     void clearAllEntities();
+
+    void createGame(GameDetails gameDetails);
+
+    List<GameDetails> getGamesOfLeague(String leagueId);
+
+    List<GameDetails> getGamesOfTeam(String teamId);
+
+    List<LeaderboardEntry> getLeaderboard(String leagueId);
+
+    List<LeagueDetails> getAllLeagues();
 }

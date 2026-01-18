@@ -6,6 +6,8 @@ import java.util.List;
 import jakarta.inject.Inject;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
+import org.rosterleague.common.GameDetails;
+import org.rosterleague.common.LeaderboardEntry;
 import org.rosterleague.common.LeagueDetails;
 import org.rosterleague.common.PlayerDetails;
 import org.rosterleague.common.Request;
@@ -165,6 +167,24 @@ public class MainServlet extends HttpServlet {
             ejbRequest.addPlayer("P9", "T6");
             ejbRequest.addPlayer("P7", "T5");
 
+            // Games in League L1 (Soccer - Mountain)
+            // T1: Honey Bees, T2: Gophers, T5: Crows
+            ejbRequest.createGame(new GameDetails("G1", "T1", "Honey Bees", "T2", "Gophers", 2, 1, "L1"));
+            ejbRequest.createGame(new GameDetails("G2", "T2", "Gophers", "T5", "Crows", 0, 0, "L1"));
+            ejbRequest.createGame(new GameDetails("G3", "T5", "Crows", "T1", "Honey Bees", 1, 3, "L1"));
+            ejbRequest.createGame(new GameDetails("G4", "T1", "Honey Bees", "T5", "Crows", 2, 2, "L1"));
+            ejbRequest.createGame(new GameDetails("G5", "T2", "Gophers", "T1", "Honey Bees", 1, 0, "L1"));
+            ejbRequest.createGame(new GameDetails("G6", "T5", "Crows", "T2", "Gophers", 3, 1, "L1"));
+
+            // Games in League L3 (Soccer - Foothills)
+            // T6: Marmots, T7: Bobcats, T8: Beavers
+            ejbRequest.createGame(new GameDetails("G7", "T6", "Marmots", "T7", "Bobcats", 1, 1, "L3"));
+            ejbRequest.createGame(new GameDetails("G8", "T7", "Bobcats", "T8", "Beavers", 2, 0, "L3"));
+            ejbRequest.createGame(new GameDetails("G9", "T8", "Beavers", "T6", "Marmots", 0, 2, "L3"));
+            ejbRequest.createGame(new GameDetails("G10", "T6", "Marmots", "T8", "Beavers", 3, 1, "L3"));
+            ejbRequest.createGame(new GameDetails("G11", "T7", "Bobcats", "T6", "Marmots", 0, 1, "L3"));
+            ejbRequest.createGame(new GameDetails("G12", "T8", "Beavers", "T7", "Bobcats", 1, 1, "L3"));
+
         } catch (Exception ex) {
             printer.println("Caught an exception: " + ex.getClass() + " : " + ex.getMessage());
             ex.printStackTrace(printer);
@@ -212,6 +232,17 @@ public class MainServlet extends HttpServlet {
             List<TeamDetails> teamList;
             List<LeagueDetails> leagueList;
             List<String> sportList;
+            List<LeaderboardEntry> leaderboard;
+
+            printer.println("LEADERBOARD:  League (L1)");
+            leaderboard = ejbRequest.getLeaderboard("L1");
+            printDetailsList(leaderboard);
+            printer.println();
+
+            printer.println("LEADERBOARD:League (L3) ");
+            leaderboard = ejbRequest.getLeaderboard("L3");
+            printDetailsList(leaderboard);
+            printer.println();
 
             printer.println("Details of league L1: ");
             leagueDetails = ejbRequest.getLeague("L1");

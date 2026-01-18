@@ -31,6 +31,7 @@ public abstract class League implements Serializable {
     protected String name;
     protected String sport;
     protected Collection<Team> teams;
+    protected Collection<Game> games;
         
     @Id
     public String getId() {
@@ -64,6 +65,15 @@ public abstract class League implements Serializable {
 
     public void setTeams(Collection<Team> teams) {
         this.teams = teams;
+    }
+
+    @OneToMany(cascade=CascadeType.ALL, mappedBy="league")
+    public Collection<Game> getGames() {
+        return games;
+    }
+
+    public void setGames(Collection<Game> games) {
+        this.games = games;
     }
     
     public void addTeam(Team team) {
