@@ -1,3 +1,5 @@
+!!!After running the application please type /leagues in the url!!!!
+
 Roster League
 =============
 This example is adapted from the persistence example from https://github.com/eclipse-ee4j/jakartaee-examples
